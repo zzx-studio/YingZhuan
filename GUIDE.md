@@ -1,5 +1,91 @@
 # 映转 - 视频转换器 使用说明
 
+## 0. 安装、升级与卸载
+
+### 0.1 先选一个安装包
+
+两个安装包的主程序都是 **映转 2.0.0**，界面与转换操作相同，任选一个安装即可。**首选离线安装包**。
+
+| | 离线安装包（首选） | 轻量版（原有在线安装包） |
+| --- | --- | --- |
+| 文件名 | `YingZhuan-2.0.0-Offline-Setup.exe` | `YingZhuan-2.0.0-Setup.exe` |
+| 怎么装 | 只需复制这一个 exe 文件。已内置映转 2.0.0、FFmpeg 9.1、FFprobe 和说明文档，**安装全程不联网，不需另装 FFmpeg** | 安装时联网下载 gyan.dev 的 FFmpeg 9.0.2（essentials 64 位静态版，约 110 MB）并校验 |
+| 转换时 | 不联网 | 安装完成后即可断网转换 |
+| 校验文件 | `YingZhuan-2.0.0-Offline-Setup.exe.sha256` | `SHA256SUMS.txt` |
+| 适合谁 | 网络不稳、不便联网，或需要把文件复制给朋友离线安装 | 电脑能稳定联网，想下载较小安装包 |
+
+下载地址（固定 v2.0.0 发布位置）：
+
+- 离线安装包：[YingZhuan-2.0.0-Offline-Setup.exe](https://github.com/zzx-studio/YingZhuan/releases/download/v2.0.0/YingZhuan-2.0.0-Offline-Setup.exe)　校验：[YingZhuan-2.0.0-Offline-Setup.exe.sha256](https://github.com/zzx-studio/YingZhuan/releases/download/v2.0.0/YingZhuan-2.0.0-Offline-Setup.exe.sha256)
+- 轻量版：[YingZhuan-2.0.0-Setup.exe](https://github.com/zzx-studio/YingZhuan/releases/download/v2.0.0/YingZhuan-2.0.0-Setup.exe)　校验：[SHA256SUMS.txt](https://github.com/zzx-studio/YingZhuan/releases/download/v2.0.0/SHA256SUMS.txt)
+- 离线版第三方组件源代码资料：[YingZhuan-2.0.0-FFmpeg-Sources.zip](https://github.com/zzx-studio/YingZhuan/releases/download/v2.0.0/YingZhuan-2.0.0-FFmpeg-Sources.zip)
+
+### 0.2 系统要求
+
+- **必须为 64 位 Windows 10 或 Windows 11（x64）**，不支持 32 位系统。
+- 系统须**已具备 .NET Framework 4.8 或更高版本**；若安装前检查提示未安装，请先从 Microsoft 官方安装后再运行安装包。
+- 需预留足够磁盘空间存放安装包以及安装后的程序、FFmpeg / FFprobe 组件和说明文档。
+- 默认安装到当前用户目录 `%LOCALAPPDATA%\Programs\YingZhuan`，不需要管理员权限，不写入系统目录；也可在安装界面点“浏览”更换位置。
+
+### 0.3 离线安装包安装步骤
+
+1. 把 `YingZhuan-2.0.0-Offline-Setup.exe` 复制到电脑任意位置（U 盘、聊天工具或普通文件夹均可）。**只复制这一个 exe 即可**，不需要联网，也不需要另装 FFmpeg。
+2. 双击打开。安装程序**未做数字签名**，Windows 可能提示“未知发布者”或显示 SmartScreen 提示。确认文件来源可靠并核对 SHA-256（见 0.6）后，可点“更多信息 → 仍要运行”。
+3. 安装程序会先校验内嵌数据；若文件损坏或不完整，会给出提示且不改动任何文件，重新复制一份即可。
+4. 查看安装位置和“安装前检查”（系统版本、.NET Framework 4.8、磁盘空间、安装位置是否可用）。默认位置为 `%LOCALAPPDATA%\Programs\YingZhuan`，建议保持默认。
+5. 点 **“安装”**（如果电脑上已有映转，按钮会显示 **“升级安装”**）。等待进度条走完，期间保持窗口打开。
+6. 完成后默认勾选“运行 映转”，可取消勾选，再点 **“完成”**。桌面和开始菜单会出现「映转 - 视频转换器」快捷方式。
+
+整个安装过程安装程序自身不访问网络、不下载任何内容；安装完成后程序、`tools\` 下的 FFmpeg / FFprobe、说明与许可文档都会就位，之后断网也能正常转换视频。
+
+安装过程中可点“取消安装”或关闭窗口：安装器会安全停止并清理本次写入，回滚到安装前状态。
+
+### 0.4 轻量版安装步骤
+
+1. 双击 `YingZhuan-2.0.0-Setup.exe`。未签名提示与 0.3 第 2 步相同。
+2. 按界面提示点“安装”。安装器只在此时联网，从 [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) 或其 GitHub 镜像下载约 110 MB 的 `ffmpeg-9.0.2-essentials_build.zip`，校验 SHA-256 通过后才写入。
+3. 完成后点“完成”，打开桌面快捷方式即可使用；安装完成后即可断网转换。
+
+如果安装时网络下载失败，请改用离线安装包。轻量版不会在安装后自动联网更新。
+
+### 0.5 升级、正在运行与同名冲突
+
+- **升级**：先退出正在运行的映转，再双击安装包，界面会显示“升级安装映转”。升级会更新映转自己的程序文件、组件和说明文档，保留目录中与映转无关的文件。不需要先卸载；轻量版和离线版装在同一位置，可以互相覆盖升级。
+- **程序正在运行**：安装器检测到安装位置下的映转仍在运行时会提示先退出，不会强制关闭程序，也不会改动任何文件。
+- **同名冲突**：如果安装位置、桌面或开始菜单里已有不是由映转安装程序创建的同名文件、快捷方式，安装器会停止并列出冲突项，不改动任何文件。请先手动处理同名项再重试，或换一个安装位置。
+- 安装后不会自动联网更新，需要新版时重新下载安装包运行即可。
+
+### 0.6 核对 SHA-256 与未签名说明
+
+安装程序没有数字签名，所以系统可能提示“未知发布者”。下载后请在 PowerShell 中核对：
+
+```powershell
+Get-FileHash .\YingZhuan-2.0.0-Offline-Setup.exe -Algorithm SHA256
+Get-FileHash .\YingZhuan-2.0.0-Setup.exe -Algorithm SHA256
+```
+
+将离线版输出与 `YingZhuan-2.0.0-Offline-Setup.exe.sha256` 中的值比对；将轻量版输出与 `SHA256SUMS.txt` 中的对应行比对（均不区分大小写），一致后再运行。安装器启动后也会自行校验内嵌数据，损坏的安装包不会写入任何文件。
+
+### 0.7 卸载
+
+任选一种方式：
+
+- 打开 **设置 → 应用 → 已安装的应用**，找到「映转 - 视频转换器」，选择卸载。
+- 打开开始菜单中的 **“卸载 映转”** 快捷方式。
+- 进入安装目录运行 `卸载映转.exe`。
+
+卸载会移除映转自己的程序文件、FFmpeg / FFprobe、说明和许可文件以及自己创建的快捷方式、卸载登记；目录里用户自己放的其他文件、其他快捷方式会保留。卸载不会删除你的视频和已转换的成品。
+
+### 0.8 常见问题
+
+- **双击没反应或被 SmartScreen 拦住**：先确认文件完整（0.6），再点“更多信息 → 仍要运行”；若仍被拦截，检查杀毒软件是否隔离了文件。文件来源不明时不要运行。
+- **提示需要 .NET Framework 4.8**：请使用 64 位 Windows 10/11，并从 Microsoft 官方安装 .NET Framework 4.8 或更高版本后重新打开安装包。
+- **提示“映转正在运行”**：退出映转后重试；安装器不会强制结束它。
+- **提示同名文件/快捷方式冲突**：按提示处理同名项，或改用其他安装位置。
+- **该选离线版还是轻量版**：优先离线版，只需复制一个 exe，安装和转换都不联网，也不需另装 FFmpeg；轻量版只在安装时联网下载 gyan.dev 的 FFmpeg 9.0.2。
+- **转换效果、输出位置、取消规则等问题**：见下方第 1–8 节。
+- **第三方组件源代码从哪里获取**：见下方第 9 节及 [第三方组件源代码资料](https://github.com/zzx-studio/YingZhuan/releases/download/v2.0.0/YingZhuan-2.0.0-FFmpeg-Sources.zip)。
+
 ## 1. 添加视频
 - 双击 **“映转 - 视频转换器”** 启动。程序未打开时，把视频拖到桌面快捷方式上可启动并直接加入。打开后可把视频拖到窗口任意位置，也可点右上角 **“添加文件”**，或点击空列表里的拖放区域多选文件。
 - 支持 MP4、MKV、MOV、WEBM、AVI 等常见视频，重复文件和非视频文件会被跳过。添加后先显示“解析中”，读取完成变为“等待转换”。无法读取的文件标为“失败”并显示原因，不参与转换。还有文件在解析时不能开始转换。
@@ -41,3 +127,10 @@
 - 只处理主视频轨和首条音轨。多视频轨、多音轨的视频只取第一条可用视频轨和第一条音轨，成品只含这两条流或仅视频。其他音轨如不同语言配音、其他视频轨、封面图、数据轨等不会带入，界面也不能选择音轨。
 - 不处理字幕。内嵌字幕不会保留到成品，外挂字幕不会自动加载，也不支持烧录字幕，成品不含字幕轨。需要字幕请另行处理。
 - 解析和转换都在本机完成，不上传视频。
+
+## 9. 第三方组件与许可
+
+- 映转以**独立进程**方式调用 `tools\ffmpeg.exe` 和 `tools\ffprobe.exe`，不链接它们的代码，也没有修改它们。**映转本身不是开源软件**，本仓库只提供安装包和说明，不包含映转的程序源码。
+- **离线版**：FFmpeg 9.1 / FFprobe 来自 **FFmpeg-Builds GPLv3** 构建，版本标识 `n9.1-60-g6e8d120833`（`win64-gpl`，构建标签 `autobuild-2026-12-25-12-42`），按 GPLv3 分发。上游来源：[FFmpeg-Builds 发布页](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-25-12-42)、[FFmpeg 对应提交 6e8d120833](https://github.com/FFmpeg/FFmpeg/commit/6e8d120833)、[GPLv3 官方文本](https://www.gnu.org/licenses/gpl-3.0.html)。许可全文随包安装到 `tools\FFmpeg-LICENSE.txt`，构建与组件说明在 `docs\FFmpeg-README.txt`、`docs\FFmpeg-第三方说明.txt`、`docs\NOTICE.txt`。
+- **离线版第三方组件源代码资料**：[YingZhuan-2.0.0-FFmpeg-Sources.zip](https://github.com/zzx-studio/YingZhuan/releases/download/v2.0.0/YingZhuan-2.0.0-FFmpeg-Sources.zip)。其中整理了本次构建对应的 FFmpeg 源码、FFmpeg-Builds 构建脚本快照（`a205323295fe`）、补丁及已收集的上游组件源码归档，具体范围以压缩包内清单为准。该压缩包是第三方组件资料，不含映转程序源码，也不代表已囊括全部依赖或可独立重建全部组件。
+- **轻量版**：使用 [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) 提供的 FFmpeg 9.0.2 essentials 64 位静态构建，安装时联网下载并校验，按 GPLv3 分发；安装后同样提供 `tools\FFmpeg-LICENSE.txt`、`docs\FFmpeg-第三方说明.txt` 等说明文档。
